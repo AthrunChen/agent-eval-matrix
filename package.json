@@ -1,0 +1,33 @@
+{
+  "name": "agent-eval-matrix",
+  "version": "1.0.0",
+  "description": "Zero-dependency multi-model LLM evaluation harness comparing accuracy, JSON-schema compliance, tool-calling fidelity, latency, and USD cost across flagship and budget models via one OpenAI-compatible gateway.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "agent-eval-matrix": "./bin/agent-eval-matrix.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node bin/agent-eval-matrix.mjs demo"
+  },
+  "keywords": [
+    "llm-eval",
+    "benchmark",
+    "model-routing",
+    "openai-compatible",
+    "json-schema",
+    "tool-calling",
+    "ai-agents",
+    "developer-tools",
+    "ainestra"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AthrunChen/agent-eval-matrix.git"
+  },
+  "homepage": "https://github.com/AthrunChen/agent-eval-matrix#readme"
+}
