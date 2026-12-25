@@ -97,7 +97,7 @@ export async function runEvalMatrix({
   fetchImpl = globalThis.fetch
 }) {
   if (!apiKey) {
-    throw new Error('Missing API key: pass --api-key or set AINESTRA_API_KEY / OPENAI_API_KEY.');
+    throw new Error('Missing API key: pass --api-key or set AINESTRA_API_KEY (get key: https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=agent-eval-matrix) / OPENAI_API_KEY.');
   }
   const cases = Array.isArray(suite?.cases) ? suite.cases : [];
   if (cases.length === 0) {
