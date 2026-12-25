@@ -40,15 +40,15 @@ test('runEvalMatrix ranks models by pass rate then cost, recommends best value, 
   try {
     const report = await runEvalMatrix({
       suite: createSampleSuite(),
-      models: ['claude-fable-5', 'gpt-5.6-sol', 'deepseek-v4-pro', 'weak-budget-model'],
+      models: ['claude-sonnet-5-6', 'gpt-6.3-astra', 'gemini-4-carbon', 'deepseek-v4.1-flash', 'weak-budget-model'],
       baseUrl: mock.baseUrl,
       apiKey: sentinelToken,
       concurrency: 4
     });
 
     assert.equal(report.caseCount, 3);
-    assert.equal(report.modelCount, 4);
-    assert.equal(report.recommendations.bestValueModel, 'deepseek-v4-pro');
+    assert.equal(report.modelCount, 5);
+    assert.equal(report.recommendations.bestValueModel, 'deepseek-v4.1-flash');
     assert.ok(report.recommendations.costSavingsVsMostExpensivePct > 90);
 
     const weak = report.leaderboard.find((r) => r.model === 'weak-budget-model');

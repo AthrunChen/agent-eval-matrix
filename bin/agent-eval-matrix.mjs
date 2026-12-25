@@ -86,7 +86,7 @@ async function main() {
     try {
       const report = await runEvalMatrix({
         suite: createSampleSuite(),
-        models: ['claude-fable-5', 'gpt-5.6-sol', 'deepseek-v4-pro', 'weak-budget-model'],
+        models: ['claude-sonnet-5-6', 'gpt-6.3-astra', 'gemini-4-carbon', 'deepseek-v4.1-flash', 'weak-budget-model'],
         baseUrl: mock.baseUrl,
         apiKey: mock.validKey,
         concurrency: 4
@@ -104,7 +104,7 @@ async function main() {
       throw new Error('Provide an existing suite JSON path (or run `agent-eval-matrix scaffold` first).');
     }
     const suite = JSON.parse(fs.readFileSync(suitePath, 'utf8'));
-    const models = String(args.models || 'claude-fable-5,gpt-5.6-sol,deepseek-v4-pro')
+    const models = String(args.models || 'claude-sonnet-5-6,gpt-6.3-astra,gemini-4-carbon,deepseek-v4.1-flash')
       .split(',')
       .map((m) => m.trim())
       .filter(Boolean);
